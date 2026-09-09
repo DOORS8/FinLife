@@ -1,0 +1,5 @@
+pyodide.asm.js
+pyodide.asm.wasm
+pyodide.js
+pyodide-lock.json
+python_stdlib.zip

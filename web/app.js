@@ -76,7 +76,7 @@ async function initPyodide() {
 
   loadingText.textContent = '正在加载 Pyodide (首次约 10-15 MB)...';
   pyodide = await loadPyodide({
-    indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/',
+    indexURL: 'pyodide/',
   });
 
   loadingText.textContent = '正在安装依赖 (numpy, matplotlib)...';
