@@ -25,6 +25,16 @@
   --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
+  /* Elevation: a soft halo on every side plus a downward falloff,
+     so glass surfaces read as floating above the wallpaper. */
+  --panel-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 0 6px rgba(18, 48, 36, 0.17),
+    0 1px 2px rgba(18, 48, 36, 0.16),
+    1px 2px 5px rgba(18, 48, 36, 0.14),
+    2px 3px 10px rgba(18, 48, 36, 0.12),
+    4px 6px 18px rgba(18, 48, 36, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40);
 }
 
 body {
@@ -108,7 +118,7 @@ header {
   background: var(--surface);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--panel-shadow);
   margin-bottom: 0;
 }
 
@@ -156,7 +166,8 @@ header h1 {
   gap: 8px;
   flex-shrink: 0;
   min-height: 0;
-  overflow: hidden;
+  /* visible so the card's outer shadow is not clipped */
+  overflow: visible;
 }
 
 /* ── Tab Bar ── */
@@ -172,9 +183,7 @@ header h1 {
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-light);
   border-radius: var(--radius);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--panel-shadow);
 }
 
 .tab-list {
@@ -395,10 +404,7 @@ header h1 {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 4px 0;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: var(--panel-shadow);
 }
 
 /* ── Collapsible Sections ── */
@@ -688,7 +694,7 @@ header h1 {
   tab-size: 2;
   white-space: pre;
   overflow: auto;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--panel-shadow);
   transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
 }
 
@@ -789,7 +795,8 @@ header h1 {
   width: calc(100% - 436px);
   position: relative;
   min-height: 0;
-  overflow: hidden;
+  /* visible so the results card's outer shadow is not clipped */
+  overflow: visible;
 }
 
 /* ── Results Panel (Right) ── */
@@ -804,10 +811,7 @@ header h1 {
   padding: 20px;
   overflow-y: auto;
   min-width: 0;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: var(--panel-shadow);
 }
 
 .placeholder {
